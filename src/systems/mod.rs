@@ -1,11 +1,14 @@
 use bevy::prelude::*;
 
+mod player;
+mod setup;
+
+use player::*;
+use setup::*;
+
 pub struct Systems;
 impl Plugin for Systems {
     fn build(&self, app: &mut App) {
-        //app
-        //.add_systems(Startup, )
-        //.add_systems(Update, )
+        app.add_plugins((setup::Systems, player::Systems));
     }
 }
-
